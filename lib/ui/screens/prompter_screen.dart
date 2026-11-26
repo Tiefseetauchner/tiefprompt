@@ -14,6 +14,7 @@ import 'package:tiefprompt/providers/commands_provider.dart';
 import 'package:tiefprompt/providers/feature_provider.dart';
 import 'package:tiefprompt/providers/keybinding_provider.dart';
 import 'package:tiefprompt/providers/prompter_provider.dart';
+import 'package:tiefprompt/providers/prompter_session_provider.dart';
 import 'package:tiefprompt/providers/settings_provider.dart';
 import 'package:tiefprompt/services/script_service.dart';
 import 'package:tiefprompt/ui/widgets/audio_level_display.dart';
@@ -51,6 +52,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
   late final Debouncer _scrollableTextControllerSaveDebouncer;
   late final StreamSubscription<CommandEvent>
   _commandProviderStreamSubscription;
+  late final String? _sessionId;
 
   @override
   void initState() {
@@ -93,6 +95,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
     });
 
     _scrollableTextController.scrollController.addListener(_saveOnScroll);
+    _sessionId = ref.read(prompterSessionProvider).sessionId;
   }
 
   @override
@@ -117,7 +120,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
     return KeyboardListener(
       onKeyEvent: (keyEvent) {
         if (keyEvent is KeyDownEvent) {
-          _runEventAction(
+          _runKeybindingAction(
             ref.read(keybindingsProvider.notifier).actionForEvent(keyEvent),
           );
         }
@@ -213,7 +216,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
     super.dispose();
   }
 
-  Future<void> _runEventAction(
+  Future<void> _runKeybindingAction(
     Future<List<CommandAction>> actionForEvent,
   ) async {
     if (!context.mounted) {

@@ -272,6 +272,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         onPressed: () => launchUrlFromString(kRepoUrl),
                         tooltip: context.tr("HomeScreen.IconButton_SourceCode"),
                       ),
+                      IconButton(
+                        key: const Key("HomeScreen.IconButton_PrompterSession"),
+                        icon: Icon(Icons.settings_remote),
+                        onPressed: () => context.push("/sessions"),
+                        tooltip: context.tr(
+                          "HomeScreen.IconButton_PrompterSession",
+                        ),
+                      ),
                       FutureBuilder(
                         future: packageInfo,
                         builder: (buildContext, packageInfo) => IconButton(

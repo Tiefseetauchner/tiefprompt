@@ -60,6 +60,9 @@ dependencies:
   dynamic_color: ^2.1.0
   record: ^7.1.1
   material_ui: ^1.11.1
+  crypto: ^3.0.8
+  pretty_qr_code: ^3.6.0
+  network_info_plus: ^8.2.2
   # in_app_purchase: ^3.3.0
   # in_app_purchase_android: ^0.5.1
 
@@ -129,6 +132,7 @@ flutter:
     - assets/changelogs/en-US/
     - assets/changelogs/de-DE/
     - assets/fonts/
+    - assets/images/
 
   #   - family: Schyler
   #     fonts:
