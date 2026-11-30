@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:crypto/crypto.dart';
-import 'package:tiefprompt/core/tiefprompt_session_url.dart';
+import 'package:tiefprompt_session_protocol/tiefprompt_session_protocol.dart';
 import 'package:tiefprompt/providers/session_notifier_provider.dart';
 
 import 'dart:convert';

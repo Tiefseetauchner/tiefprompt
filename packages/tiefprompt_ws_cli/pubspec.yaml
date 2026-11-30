@@ -1,0 +1,11 @@
+name: tiefprompt_ws_cli
+description: Command-line client for connecting to a TiefPrompt remote-control session.
+version: 0.1.0
+publish_to: "none"
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  tiefprompt_session_protocol: ^0.1.0

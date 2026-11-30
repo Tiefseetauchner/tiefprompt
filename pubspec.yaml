@@ -21,6 +21,10 @@ version: 1.4.0+104
 environment:
   sdk: ^3.13.0
 
+workspace:
+  - packages/tiefprompt_session_protocol
+  - packages/tiefprompt_ws_cli
+
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
 # consider running `flutter pub upgrade --major-versions`. Alternatively,
@@ -66,6 +70,7 @@ dependencies:
   shelf: ^1.4.3
   shelf_web_socket: ^3.0.0
   web_socket_channel: ^3.0.3
+  tiefprompt_session_protocol: ^0.1.0
   # in_app_purchase: ^3.3.0
   # in_app_purchase_android: ^0.5.1
 

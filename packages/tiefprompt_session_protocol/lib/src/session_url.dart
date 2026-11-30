@@ -5,6 +5,24 @@ class TiefPromptSessionUrl {
 
   TiefPromptSessionUrl(this.sessionId, this.userIp, {this.port = 4213});
 
+  static TiefPromptSessionUrl? tryParse(String value) {
+    final uri = Uri.tryParse(value);
+    if (uri == null ||
+        uri.scheme != 'tiefprompt' ||
+        uri.host.isEmpty ||
+        uri.port == 0 ||
+        uri.pathSegments.isEmpty) {
+      return null;
+    }
+
+    final sessionId = Uri.decodeComponent(uri.pathSegments.join('/'));
+    if (sessionId.isEmpty) {
+      return null;
+    }
+
+    return TiefPromptSessionUrl(sessionId, uri.host, port: uri.port);
+  }
+
   @override
   String toString() {
     return "tiefprompt://$userIp:$port/$sessionId";

@@ -5,8 +5,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 import 'package:shelf_web_socket/shelf_web_socket.dart';
 import 'package:talker/talker.dart';
-import 'package:tiefprompt/core/tiefprompt_session_url.dart';
 import 'package:tiefprompt/providers/talker_provider.dart';
+import 'package:tiefprompt_session_protocol/tiefprompt_session_protocol.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 part 'session_notifier_provider.g.dart';
