@@ -41,7 +41,7 @@ final class PrompterSessionProvider
   }
 }
 
-String _$prompterSessionHash() => r'bdd044752fdf051b15b5dbcbdd00b8c7cff148bb';
+String _$prompterSessionHash() => r'e8bdd77e48f9b5625b32522e9f93fec03ebfc78c';
 
 abstract class _$PrompterSession extends $Notifier<PrompterState> {
   PrompterState build();

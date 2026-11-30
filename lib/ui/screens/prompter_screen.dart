@@ -14,7 +14,7 @@ import 'package:tiefprompt/providers/commands_provider.dart';
 import 'package:tiefprompt/providers/feature_provider.dart';
 import 'package:tiefprompt/providers/keybinding_provider.dart';
 import 'package:tiefprompt/providers/prompter_provider.dart';
-import 'package:tiefprompt/providers/prompter_session_provider.dart';
+import 'package:tiefprompt/providers/session_notifier_provider.dart';
 import 'package:tiefprompt/providers/settings_provider.dart';
 import 'package:tiefprompt/services/script_service.dart';
 import 'package:tiefprompt/ui/widgets/audio_level_display.dart';
@@ -95,13 +95,28 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
     });
 
     _scrollableTextController.scrollController.addListener(_saveOnScroll);
+
+    _sessionUpdater = Timer.periodic(Duration(milliseconds: 200), (timer) {
+      final session = ref.read(sessionContainerProvider);
+      final prompterState = ref.read(prompterProvider);
+
+      session.sendUpdate(
+        playing: prompterState.isPlaying,
+        speed: prompterState.config.scrollSpeed,
+        positionRatio: _scrollableTextController.scrollController.hasClients
+            ? _scrollableTextController.scrollController.offset /
+                  _scrollableTextController
+                      .scrollController
+                      .position
+                      .maxScrollExtent
+            : 0,
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final script = ref.watch(scriptProvider);
-
-    final session = ref.watch(prompterSessionProvider).sessionUrl;
 
     ref.listen(settingsProvider, (previous, next) async {
       next.whenData((data) {
@@ -213,6 +228,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
     _scrollableTextController.dispose();
     _scrollableTextControllerSaveDebouncer.dispose();
     _commandProviderStreamSubscription.cancel();
+    _sessionUpdater.cancel();
 
     super.dispose();
   }

@@ -41,7 +41,7 @@ final class SessionContainerProvider
   }
 }
 
-String _$sessionContainerHash() => r'31102f4ac2abbb7ec50f80c76d7e08d0704dab9f';
+String _$sessionContainerHash() => r'aed4f973e96c33bdcff9b4076873a0fd17a6848d';
 
 abstract class _$SessionContainer extends $Notifier<SessionNotifier> {
   SessionNotifier build();

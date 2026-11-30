@@ -63,6 +63,9 @@ dependencies:
   crypto: ^3.0.8
   pretty_qr_code: ^3.6.0
   network_info_plus: ^8.2.2
+  shelf: ^1.4.3
+  shelf_web_socket: ^3.0.0
+  web_socket_channel: ^3.0.3
   # in_app_purchase: ^3.3.0
   # in_app_purchase_android: ^0.5.1
 

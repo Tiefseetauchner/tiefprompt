@@ -119,7 +119,7 @@ class PrompterBottomBar extends ConsumerWidget {
           IconButton(
             icon: Icon(Icons.settings_remote),
             tooltip: context.tr("PrompterScreen.IconButton_RemoteSettings"),
-            onPressed: () => context.push("/teleprompter/sessions"),
+            onPressed: () => context.push("/sessions"),
           ),
         ],
       ),

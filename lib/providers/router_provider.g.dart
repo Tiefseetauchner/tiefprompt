@@ -48,7 +48,7 @@ final class TiefPromptRouterProvider
   }
 }
 
-String _$tiefPromptRouterHash() => r'c08dc2e989fa3fb6557b47434dada6001c1c1bed';
+String _$tiefPromptRouterHash() => r'c82fffc5df3d078a49edfe0cf3795ce006c89589';
 
 abstract class _$TiefPromptRouter extends $Notifier<GoRouter> {
   GoRouter build();

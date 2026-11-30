@@ -9,7 +9,6 @@ import 'package:tiefprompt/ui/screens/open_file_screen.dart';
 import 'package:tiefprompt/ui/screens/prompter_screen.dart';
 import 'package:tiefprompt/ui/screens/log_viewer_screen.dart';
 import 'package:tiefprompt/ui/screens/prompter_sessions_screen.dart';
-import 'package:tiefprompt/ui/screens/prompter_sessions_screen_display_only.dart';
 import 'package:tiefprompt/ui/screens/settings/display_settings_screen.dart';
 import 'package:tiefprompt/ui/screens/settings/font_settings_screen.dart';
 import 'package:tiefprompt/ui/screens/settings/keybindings_settings_screen.dart';
@@ -33,13 +32,6 @@ class TiefPromptRouter extends _$TiefPromptRouter {
           path: '/teleprompter',
           builder: (context, state) =>
               const PrompterThemeScope(child: PrompterScreen()),
-          routes: [
-            GoRoute(
-              path: 'sessions',
-              builder: (context, state) =>
-                  const PrompterSessionsScreenDisplayOnly(),
-            ),
-          ],
         ),
         GoRoute(
           path: '/open_file',

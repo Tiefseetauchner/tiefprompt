@@ -363,7 +363,6 @@
   "PrompterSessionsConnectionDisplay": {
     "CurrentSession": "Current session: {} @ {}",
     "SessionUrl": "Session URL",
-    "NoUserIp": "No user IP available. Make sure you're connected to a local network.",
     "NoSession": "No active session."
   }
 }

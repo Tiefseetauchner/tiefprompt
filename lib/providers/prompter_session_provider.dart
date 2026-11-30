@@ -16,12 +16,8 @@ part 'prompter_session_provider.freezed.dart';
 
 @freezed
 abstract class PrompterState with _$PrompterState {
-  const factory PrompterState({
-    @Default(false) bool playing,
-    @Default(1.0) double speed,
-    @Default(0) double positionRatio,
-    TiefPromptSessionUrl? sessionUrl,
-  }) = _PrompterState;
+  const factory PrompterState({TiefPromptSessionUrl? sessionUrl}) =
+      _PrompterState;
 }
 
 @Riverpod(keepAlive: true)
@@ -50,27 +46,11 @@ class PrompterSession extends _$PrompterSession {
 
     state = state.copyWith(sessionUrl: sessionUrl);
 
-    return sessionId;
-  }
-
-  Future<void> sendUpdate(
-    bool playing,
-    double speed,
-    double positionRatio,
-  ) async {
-    state = state.copyWith(
-      playing: playing,
-      speed: speed,
-      positionRatio: positionRatio,
-    );
-
-    ref
+    await ref
         .read(sessionContainerProvider.notifier)
-        .sendUpdate(
-          playing: playing,
-          speed: speed,
-          positionRatio: positionRatio,
-        );
+        .startNetworkSession(sessionUrl);
+
+    return sessionId;
   }
 
   Future<void> closeSession() async {
