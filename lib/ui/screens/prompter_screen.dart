@@ -101,7 +101,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
   Widget build(BuildContext context) {
     final script = ref.watch(scriptProvider);
 
-    final sessionId = ref.watch(prompterSessionProvider).sessionId;
+    final session = ref.watch(prompterSessionProvider).sessionUrl;
 
     ref.listen(settingsProvider, (previous, next) async {
       next.whenData((data) {

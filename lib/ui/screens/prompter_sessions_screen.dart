@@ -17,10 +17,8 @@ class _PrompterSessionsScreenState
     extends ConsumerState<PrompterSessionsScreen> {
   @override
   Widget build(BuildContext context) {
-    final (:isSessionActive, :userIp) = ref.watch(
-      prompterSessionProvider.select(
-        (s) => (isSessionActive: s.sessionId != null, userIp: s.userIp),
-      ),
+    final (:sessionUrl) = ref.watch(
+      prompterSessionProvider.select((s) => (sessionUrl: s.sessionUrl)),
     );
 
     return SafeScaffold(
@@ -39,7 +37,7 @@ class _PrompterSessionsScreenState
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   ElevatedButton(
-                    onPressed: isSessionActive
+                    onPressed: sessionUrl != null
                         ? null
                         : () => ref
                               .read(prompterSessionProvider.notifier)
@@ -49,7 +47,7 @@ class _PrompterSessionsScreenState
                     ),
                   ),
                   ElevatedButton(
-                    onPressed: isSessionActive
+                    onPressed: sessionUrl != null
                         ? () => ref
                               .read(prompterSessionProvider.notifier)
                               .closeSession()

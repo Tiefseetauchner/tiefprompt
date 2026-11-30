@@ -8,4 +8,14 @@ class TiefPromptSessionUrl {
   String toString() {
     return "tiefprompt://$userIp/$sessionId";
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! TiefPromptSessionUrl) return false;
+    return sessionId == other.sessionId && userIp == other.userIp;
+  }
+
+  @override
+  int get hashCode => Object.hash(sessionId, userIp);
 }

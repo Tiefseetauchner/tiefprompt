@@ -4,6 +4,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:crypto/crypto.dart';
+import 'package:tiefprompt/core/tiefprompt_session_url.dart';
+import 'package:tiefprompt/providers/session_notifier_provider.dart';
 
 import 'dart:convert';
 
@@ -18,8 +20,7 @@ abstract class PrompterState with _$PrompterState {
     @Default(false) bool playing,
     @Default(1.0) double speed,
     @Default(0) double positionRatio,
-    String? sessionId,
-    String? userIp,
+    TiefPromptSessionUrl? sessionUrl,
   }) = _PrompterState;
 }
 
@@ -45,24 +46,35 @@ class PrompterSession extends _$PrompterSession {
         .read(talkerProvider)
         .info("Session started with ID: $sessionId and IP: $ip");
 
-    state = state.copyWith(sessionId: sessionId, userIp: ip);
+    final sessionUrl = TiefPromptSessionUrl(sessionId, ip ?? "127.0.0.1");
+
+    state = state.copyWith(sessionUrl: sessionUrl);
 
     return sessionId;
   }
 
-  void setSpeed(double speed) {
-    state = state.copyWith(speed: speed);
+  Future<void> sendUpdate(
+    bool playing,
+    double speed,
+    double positionRatio,
+  ) async {
+    state = state.copyWith(
+      playing: playing,
+      speed: speed,
+      positionRatio: positionRatio,
+    );
+
+    ref
+        .read(sessionContainerProvider.notifier)
+        .sendUpdate(
+          playing: playing,
+          speed: speed,
+          positionRatio: positionRatio,
+        );
   }
 
-  void setPositionRatio(double positionRatio) {
-    state = state.copyWith(positionRatio: positionRatio);
-  }
-
-  void setPlaying(bool playing) {
-    state = state.copyWith(playing: playing);
-  }
-
-  void closeSession() {
-    state = state.copyWith(sessionId: null, userIp: null);
+  Future<void> closeSession() async {
+    state = state.copyWith(sessionUrl: null);
+    await ref.read(sessionContainerProvider.notifier).closeSession();
   }
 }

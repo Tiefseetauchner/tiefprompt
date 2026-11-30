@@ -12,21 +12,22 @@ class PrompterSessionConnectionDisplay extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (:sessionId, :userIp) = ref.watch(
-      prompterSessionProvider.select(
-        (s) => (sessionId: s.sessionId, userIp: s.userIp),
-      ),
+    final (:sessionUrl) = ref.watch(
+      prompterSessionProvider.select((s) => (sessionUrl: s.sessionUrl)),
     );
 
-    if (sessionId != null && userIp != null) {
-      final sessionConnectionUrl = TiefPromptSessionUrl(sessionId, userIp);
+    if (sessionUrl != null) {
+      final sessionConnectionUrl = sessionUrl;
       return Column(
         spacing: 16,
         children: [
           Text(
             context.tr(
               "PrompterSessionsConnectionDisplay.CurrentSession",
-              args: [sessionId, userIp],
+              args: [
+                sessionConnectionUrl.sessionId,
+                sessionConnectionUrl.userIp,
+              ],
             ),
             textAlign: TextAlign.center,
           ),
@@ -56,7 +57,7 @@ class PrompterSessionConnectionDisplay extends ConsumerWidget {
           ),
         ],
       );
-    } else if (sessionId == null) {
+    } else if (sessionUrl == null) {
       return Text(
         context.tr("PrompterSessionsConnectionDisplay.NoSession"),
         textAlign: TextAlign.center,

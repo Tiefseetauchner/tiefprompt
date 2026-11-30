@@ -27,14 +27,14 @@ $TiefPromptFontsVariantCopyWith<TiefPromptFontsVariant> get copyWith => _$TiefPr
 @override
 bool operator ==(Object other) {
   final _this = this as TiefPromptFontsVariant;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TiefPromptFontsVariant&&(identical(other.weight, _this.weight) || other.weight == _this.weight)&&(identical(other.fontStyle, _this.fontStyle) || other.fontStyle == _this.fontStyle)&&(identical(other.load, _this.load) || other.load == _this.load)&&(identical(other.originalFileName, _this.originalFileName) || other.originalFileName == _this.originalFileName)&&(identical(other.isVariable, _this.isVariable) || other.isVariable == _this.isVariable)&&(identical(other.weightRange, _this.weightRange) || other.weightRange == _this.weightRange));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TiefPromptFontsVariant&&(identical(other.weight, _this.weight) || other.weight == _this.weight)&&const DeepCollectionEquality().equals(other.fontStyle, _this.fontStyle)&&(identical(other.load, _this.load) || other.load == _this.load)&&(identical(other.originalFileName, _this.originalFileName) || other.originalFileName == _this.originalFileName)&&(identical(other.isVariable, _this.isVariable) || other.isVariable == _this.isVariable)&&(identical(other.weightRange, _this.weightRange) || other.weightRange == _this.weightRange));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TiefPromptFontsVariant;
-  return Object.hash(runtimeType,_this.weight,_this.fontStyle,_this.load,_this.originalFileName,_this.isVariable,_this.weightRange);
+  return Object.hash(runtimeType,_this.weight,const DeepCollectionEquality().hash(_this.fontStyle),_this.load,_this.originalFileName,_this.isVariable,_this.weightRange);
 }
 
 @override
@@ -68,10 +68,10 @@ class _$TiefPromptFontsVariantCopyWithImpl<$Res>
 
 /// Create a copy of TiefPromptFontsVariant
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? weight = null,Object? fontStyle = null,Object? load = null,Object? originalFileName = freezed,Object? isVariable = null,Object? weightRange = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? weight = null,Object? fontStyle = freezed,Object? load = null,Object? originalFileName = freezed,Object? isVariable = null,Object? weightRange = freezed,}) {
   return _then(TiefPromptFontsVariant(
 weight: null == weight ? _self.weight : weight // ignore: cast_nullable_to_non_nullable
-as int,fontStyle: null == fontStyle ? _self.fontStyle : fontStyle // ignore: cast_nullable_to_non_nullable
+as int,fontStyle: freezed == fontStyle ? _self.fontStyle : fontStyle // ignore: cast_nullable_to_non_nullable
 as FontStyle,load: null == load ? _self.load : load // ignore: cast_nullable_to_non_nullable
 as Future<ByteData> Function(),originalFileName: freezed == originalFileName ? _self.originalFileName : originalFileName // ignore: cast_nullable_to_non_nullable
 as String?,isVariable: null == isVariable ? _self.isVariable : isVariable // ignore: cast_nullable_to_non_nullable
@@ -237,13 +237,13 @@ _$TiefPromptFontsVariantCopyWith<_TiefPromptFontsVariant> get copyWith => __$Tie
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TiefPromptFontsVariant&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.fontStyle, fontStyle) || other.fontStyle == fontStyle)&&(identical(other.load, load) || other.load == load)&&(identical(other.originalFileName, originalFileName) || other.originalFileName == originalFileName)&&(identical(other.isVariable, isVariable) || other.isVariable == isVariable)&&(identical(other.weightRange, weightRange) || other.weightRange == weightRange));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TiefPromptFontsVariant&&(identical(other.weight, weight) || other.weight == weight)&&const DeepCollectionEquality().equals(other.fontStyle, fontStyle)&&(identical(other.load, load) || other.load == load)&&(identical(other.originalFileName, originalFileName) || other.originalFileName == originalFileName)&&(identical(other.isVariable, isVariable) || other.isVariable == isVariable)&&(identical(other.weightRange, weightRange) || other.weightRange == weightRange));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,weight,fontStyle,load,originalFileName,isVariable,weightRange);
+    return Object.hash(runtimeType,weight,const DeepCollectionEquality().hash(fontStyle),load,originalFileName,isVariable,weightRange);
 }
 
 @override
@@ -276,10 +276,10 @@ class __$TiefPromptFontsVariantCopyWithImpl<$Res>
 
 /// Create a copy of TiefPromptFontsVariant
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? weight = null,Object? fontStyle = null,Object? load = null,Object? originalFileName = freezed,Object? isVariable = null,Object? weightRange = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? weight = null,Object? fontStyle = freezed,Object? load = null,Object? originalFileName = freezed,Object? isVariable = null,Object? weightRange = freezed,}) {
   return _then(_TiefPromptFontsVariant(
 weight: null == weight ? _self.weight : weight // ignore: cast_nullable_to_non_nullable
-as int,fontStyle: null == fontStyle ? _self.fontStyle : fontStyle // ignore: cast_nullable_to_non_nullable
+as int,fontStyle: freezed == fontStyle ? _self.fontStyle : fontStyle // ignore: cast_nullable_to_non_nullable
 as FontStyle,load: null == load ? _self.load : load // ignore: cast_nullable_to_non_nullable
 as Future<ByteData> Function(),originalFileName: freezed == originalFileName ? _self.originalFileName : originalFileName // ignore: cast_nullable_to_non_nullable
 as String?,isVariable: null == isVariable ? _self.isVariable : isVariable // ignore: cast_nullable_to_non_nullable

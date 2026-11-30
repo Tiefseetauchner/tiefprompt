@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PrompterState {
 
- bool get playing; double get speed; double get positionRatio; String? get sessionId; String? get userIp;
+ bool get playing; double get speed; double get positionRatio; TiefPromptSessionUrl? get sessionUrl;
 /// Create a copy of PrompterState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $PrompterStateCopyWith<PrompterState> get copyWith => _$PrompterStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as PrompterState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrompterState&&(identical(other.playing, _this.playing) || other.playing == _this.playing)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.positionRatio, _this.positionRatio) || other.positionRatio == _this.positionRatio)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.userIp, _this.userIp) || other.userIp == _this.userIp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrompterState&&(identical(other.playing, _this.playing) || other.playing == _this.playing)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.positionRatio, _this.positionRatio) || other.positionRatio == _this.positionRatio)&&(identical(other.sessionUrl, _this.sessionUrl) || other.sessionUrl == _this.sessionUrl));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PrompterState;
-  return Object.hash(runtimeType,_this.playing,_this.speed,_this.positionRatio,_this.sessionId,_this.userIp);
+  return Object.hash(runtimeType,_this.playing,_this.speed,_this.positionRatio,_this.sessionUrl);
 }
 
 @override
 String toString() {
   final _this = this as PrompterState;
-  return 'PrompterState(playing: ${_this.playing}, speed: ${_this.speed}, positionRatio: ${_this.positionRatio}, sessionId: ${_this.sessionId}, userIp: ${_this.userIp})';
+  return 'PrompterState(playing: ${_this.playing}, speed: ${_this.speed}, positionRatio: ${_this.positionRatio}, sessionUrl: ${_this.sessionUrl})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $PrompterStateCopyWith<$Res>  {
   factory $PrompterStateCopyWith(PrompterState value, $Res Function(PrompterState) _then) = _$PrompterStateCopyWithImpl;
 @useResult
 $Res call({
- bool playing, double speed, double positionRatio, String? sessionId, String? userIp
+ bool playing, double speed, double positionRatio, TiefPromptSessionUrl? sessionUrl
 });
 
 
@@ -68,14 +68,13 @@ class _$PrompterStateCopyWithImpl<$Res>
 
 /// Create a copy of PrompterState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? playing = null,Object? speed = null,Object? positionRatio = null,Object? sessionId = freezed,Object? userIp = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? playing = null,Object? speed = null,Object? positionRatio = null,Object? sessionUrl = freezed,}) {
   return _then(PrompterState(
 playing: null == playing ? _self.playing : playing // ignore: cast_nullable_to_non_nullable
 as bool,speed: null == speed ? _self.speed : speed // ignore: cast_nullable_to_non_nullable
 as double,positionRatio: null == positionRatio ? _self.positionRatio : positionRatio // ignore: cast_nullable_to_non_nullable
-as double,sessionId: freezed == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
-as String?,userIp: freezed == userIp ? _self.userIp : userIp // ignore: cast_nullable_to_non_nullable
-as String?,
+as double,sessionUrl: freezed == sessionUrl ? _self.sessionUrl : sessionUrl // ignore: cast_nullable_to_non_nullable
+as TiefPromptSessionUrl?,
   ));
 }
 
@@ -160,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool playing,  double speed,  double positionRatio,  String? sessionId,  String? userIp)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool playing,  double speed,  double positionRatio,  TiefPromptSessionUrl? sessionUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PrompterState() when $default != null:
-return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionId,_that.userIp);case _:
+return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionUrl);case _:
   return orElse();
 
 }
@@ -181,10 +180,10 @@ return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionId,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool playing,  double speed,  double positionRatio,  String? sessionId,  String? userIp)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool playing,  double speed,  double positionRatio,  TiefPromptSessionUrl? sessionUrl)  $default,) {final _that = this;
 switch (_that) {
 case _PrompterState():
-return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionId,_that.userIp);case _:
+return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +200,10 @@ return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionId,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool playing,  double speed,  double positionRatio,  String? sessionId,  String? userIp)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool playing,  double speed,  double positionRatio,  TiefPromptSessionUrl? sessionUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _PrompterState() when $default != null:
-return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionId,_that.userIp);case _:
+return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionUrl);case _:
   return null;
 
 }
@@ -216,14 +215,13 @@ return $default(_that.playing,_that.speed,_that.positionRatio,_that.sessionId,_t
 
 
 class _PrompterState implements PrompterState {
-  const _PrompterState({this.playing = false, this.speed = 1.0, this.positionRatio = 0, this.sessionId, this.userIp});
+  const _PrompterState({this.playing = false, this.speed = 1.0, this.positionRatio = 0, this.sessionUrl});
   
 
 @override@JsonKey() final  bool playing;
 @override@JsonKey() final  double speed;
 @override@JsonKey() final  double positionRatio;
-@override final  String? sessionId;
-@override final  String? userIp;
+@override final  TiefPromptSessionUrl? sessionUrl;
 
 /// Create a copy of PrompterState
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +233,18 @@ _$PrompterStateCopyWith<_PrompterState> get copyWith => __$PrompterStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrompterState&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.positionRatio, positionRatio) || other.positionRatio == positionRatio)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.userIp, userIp) || other.userIp == userIp));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrompterState&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.positionRatio, positionRatio) || other.positionRatio == positionRatio)&&(identical(other.sessionUrl, sessionUrl) || other.sessionUrl == sessionUrl));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,playing,speed,positionRatio,sessionId,userIp);
+    return Object.hash(runtimeType,playing,speed,positionRatio,sessionUrl);
 }
 
 @override
 String toString() {
-    return 'PrompterState(playing: $playing, speed: $speed, positionRatio: $positionRatio, sessionId: $sessionId, userIp: $userIp)';
+    return 'PrompterState(playing: $playing, speed: $speed, positionRatio: $positionRatio, sessionUrl: $sessionUrl)';
 }
 
 
@@ -257,7 +255,7 @@ abstract mixin class _$PrompterStateCopyWith<$Res> implements $PrompterStateCopy
   factory _$PrompterStateCopyWith(_PrompterState value, $Res Function(_PrompterState) _then) = __$PrompterStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool playing, double speed, double positionRatio, String? sessionId, String? userIp
+ bool playing, double speed, double positionRatio, TiefPromptSessionUrl? sessionUrl
 });
 
 
@@ -274,14 +272,13 @@ class __$PrompterStateCopyWithImpl<$Res>
 
 /// Create a copy of PrompterState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? playing = null,Object? speed = null,Object? positionRatio = null,Object? sessionId = freezed,Object? userIp = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? playing = null,Object? speed = null,Object? positionRatio = null,Object? sessionUrl = freezed,}) {
   return _then(_PrompterState(
 playing: null == playing ? _self.playing : playing // ignore: cast_nullable_to_non_nullable
 as bool,speed: null == speed ? _self.speed : speed // ignore: cast_nullable_to_non_nullable
 as double,positionRatio: null == positionRatio ? _self.positionRatio : positionRatio // ignore: cast_nullable_to_non_nullable
-as double,sessionId: freezed == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
-as String?,userIp: freezed == userIp ? _self.userIp : userIp // ignore: cast_nullable_to_non_nullable
-as String?,
+as double,sessionUrl: freezed == sessionUrl ? _self.sessionUrl : sessionUrl // ignore: cast_nullable_to_non_nullable
+as TiefPromptSessionUrl?,
   ));
 }
 
