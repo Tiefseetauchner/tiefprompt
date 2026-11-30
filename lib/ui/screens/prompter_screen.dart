@@ -52,7 +52,7 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
   late final Debouncer _scrollableTextControllerSaveDebouncer;
   late final StreamSubscription<CommandEvent>
   _commandProviderStreamSubscription;
-  late final String? _sessionId;
+  late final Timer _sessionUpdater;
 
   @override
   void initState() {
@@ -95,12 +95,13 @@ class _PrompterScreenState extends ConsumerState<PrompterScreen> {
     });
 
     _scrollableTextController.scrollController.addListener(_saveOnScroll);
-    _sessionId = ref.read(prompterSessionProvider).sessionId;
   }
 
   @override
   Widget build(BuildContext context) {
     final script = ref.watch(scriptProvider);
+
+    final sessionId = ref.watch(prompterSessionProvider).sessionId;
 
     ref.listen(settingsProvider, (previous, next) async {
       next.whenData((data) {

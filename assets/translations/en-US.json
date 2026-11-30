@@ -349,5 +349,21 @@
     "Title": "There are no purchases...",
     "Back": "Back",
     "MainBody": "Oh hi! Apparently, you arrived at the purchases screen no one is supposed to see, and which only exists so the build is easier.\n\nWell, see you! Have a nice one!"
+  },
+  "PrompterSessionsScreenDisplayOnly": {
+    "Title": "Display Active Prompter Session",
+    "Guide": "Creating a remote control session is only possible from the session screen. You must close the prompter screen and access the sessions screen from the home screen. This is a technical limitation of the app and may be resolved in a future update."
+  },
+  "PrompterSessionsScreen": {
+    "Title": "Prompter Sessions",
+    "Guide": "To enable remote connection, start a new session. Your device must be connected to the same local network as the remote controlling device.",
+    "NewSession": "New Session",
+    "CloseSession": "Close Session"
+  },
+  "PrompterSessionsConnectionDisplay": {
+    "CurrentSession": "Current session: {} @ {}",
+    "SessionUrl": "Session URL",
+    "NoUserIp": "No user IP available. Make sure you're connected to a local network.",
+    "NoSession": "No active session."
   }
 }

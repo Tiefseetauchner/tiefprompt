@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:math';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:network_info_plus/network_info_plus.dart';
@@ -34,7 +34,11 @@ class PrompterSession extends _$PrompterSession {
     final ip = await NetworkInfo().getWifiIP();
 
     final sessionId = base64Url.encode(
-      sha512.convert([DateTime.now().millisecondsSinceEpoch]).bytes,
+      sha512.convert([
+        DateTime.now().millisecondsSinceEpoch,
+        ip?.hashCode ?? 0,
+        Random().nextInt(1 << 32),
+      ]).bytes,
     );
 
     ref

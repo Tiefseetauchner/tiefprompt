@@ -10,12 +10,20 @@ class PrompterSessionsScreenDisplayOnly extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return SafeScaffold(
       appBar: AppBar(
-        title: Text(context.tr("PrompterSessionsScreenDisplayOnly.Title")),
+        title: Text(
+          context.tr("PrompterSessionsScreenDisplayOnly.Title"),
+          textAlign: TextAlign.center,
+        ),
       ),
       body: Center(
         child: Column(
+          spacing: 16,
           children: [
-            Text(context.tr("PrompterSessionsScreenDisplayOnly.Guide")),
+            Text(
+              context.tr("PrompterSessionsScreenDisplayOnly.Guide"),
+              textAlign: TextAlign.center,
+            ),
+            Divider(),
             PrompterSessionConnectionDisplay(),
           ],
         ),

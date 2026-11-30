@@ -17,19 +17,28 @@ class _PrompterSessionsScreenState
     extends ConsumerState<PrompterSessionsScreen> {
   @override
   Widget build(BuildContext context) {
-    final isSessionActive =
-        ref.watch(prompterSessionProvider).sessionId != null;
+    final (:isSessionActive, :userIp) = ref.watch(
+      prompterSessionProvider.select(
+        (s) => (isSessionActive: s.sessionId != null, userIp: s.userIp),
+      ),
+    );
 
     return SafeScaffold(
       appBar: AppBar(title: Text(context.tr("PrompterSessionsScreen.Title"))),
       body: SingleChildScrollView(
         child: Column(
+          spacing: 16,
           children: [
-            Text(context.tr("PrompterSessionsScreen.Guide")),
+            Text(
+              context.tr("PrompterSessionsScreen.Guide"),
+              textAlign: TextAlign.center,
+            ),
             Center(
               child: Row(
+                spacing: 16,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  TextButton(
+                  ElevatedButton(
                     onPressed: isSessionActive
                         ? null
                         : () => ref
@@ -39,7 +48,7 @@ class _PrompterSessionsScreenState
                       context.tr("PrompterSessionsScreen.NewSession"),
                     ),
                   ),
-                  TextButton(
+                  ElevatedButton(
                     onPressed: isSessionActive
                         ? () => ref
                               .read(prompterSessionProvider.notifier)
@@ -52,10 +61,8 @@ class _PrompterSessionsScreenState
                 ],
               ),
             ),
-            const SizedBox(
-              height: 512,
-              child: PrompterSessionConnectionDisplay(),
-            ),
+            Divider(),
+            PrompterSessionConnectionDisplay(),
           ],
         ),
       ),

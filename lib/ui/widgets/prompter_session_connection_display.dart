@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:tiefprompt/core/tiefprompt_session_url.dart';
 import 'package:tiefprompt/providers/prompter_session_provider.dart';
 
 class PrompterSessionConnectionDisplay extends ConsumerWidget {
@@ -17,23 +18,22 @@ class PrompterSessionConnectionDisplay extends ConsumerWidget {
       ),
     );
 
-    print("Session ID: $sessionId, User IP: $userIp");
-
     if (sessionId != null && userIp != null) {
-      var sessionConnectionUrl =
-          "https://local.app.tiefprompt.com/$userIp/$sessionId";
+      final sessionConnectionUrl = TiefPromptSessionUrl(sessionId, userIp);
       return Column(
+        spacing: 16,
         children: [
           Text(
             context.tr(
-              "PrompterSessionsScreenDisplayOnly.CurrentSession",
+              "PrompterSessionsConnectionDisplay.CurrentSession",
               args: [sessionId, userIp],
             ),
+            textAlign: TextAlign.center,
           ),
           SizedBox(
             width: min(MediaQuery.of(context).size.width, 256),
             child: PrettyQrView.data(
-              data: sessionConnectionUrl,
+              data: sessionConnectionUrl.toString(),
               decoration: const PrettyQrDecoration(
                 image: PrettyQrDecorationImage(
                   image: AssetImage('assets/images/icon_bg_round.png'),
@@ -46,16 +46,26 @@ class PrompterSessionConnectionDisplay extends ConsumerWidget {
             readOnly: true,
             decoration: InputDecoration(
               label: Text(
-                context.tr("PrompterSessionsScreenDisplayOnly.SessionUrl"),
+                context.tr("PrompterSessionsConnectionDisplay.SessionUrl"),
               ),
             ),
-            controller: TextEditingController(text: sessionConnectionUrl),
+            controller: TextEditingController(
+              text: sessionConnectionUrl.toString(),
+            ),
             onChanged: (value) {},
           ),
         ],
       );
+    } else if (sessionId == null) {
+      return Text(
+        context.tr("PrompterSessionsConnectionDisplay.NoSession"),
+        textAlign: TextAlign.center,
+      );
     } else {
-      return Text(context.tr("PrompterSessionsScreenDisplayOnly.NoSession"));
+      return Text(
+        context.tr("PrompterSessionsConnectionDisplay.NoUserIp"),
+        textAlign: TextAlign.center,
+      );
     }
   }
 }
