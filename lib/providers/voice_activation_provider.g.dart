@@ -37,7 +37,7 @@ final class VoiceActivationProvider
   VoiceActivation create() => VoiceActivation();
 }
 
-String _$voiceActivationHash() => r'8fa91d29a2a277a56db0f1cf56c6d979d2b124d2';
+String _$voiceActivationHash() => r'd98f35af80fb8414b2581722d97dc3df481d6b13';
 
 abstract class _$VoiceActivation extends $AsyncNotifier<double> {
   FutureOr<double> build();

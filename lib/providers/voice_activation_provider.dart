@@ -4,7 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tiefprompt/providers/banner_provider.dart';
 import 'package:tiefprompt/providers/prompter_provider.dart';
 import 'package:tiefprompt/providers/settings_provider.dart';
-import 'package:tiefprompt/providers/talker_provider.dart';
 
 part 'voice_activation_provider.g.dart';
 
@@ -14,8 +13,6 @@ class VoiceActivation extends _$VoiceActivation {
 
   @override
   Future<double> build() async {
-    final logger = ref.read(talkerProvider);
-
     final (
       :voiceActivationEnabled,
       :voiceActivationThreshold,
