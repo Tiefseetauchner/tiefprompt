@@ -1205,10 +1205,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: "66fba8bafcac29831bcc317f93836447cdf6dc24da57d773d0be5665f5d8d544"
+      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.16"
+    version: "0.7.14"
   tief_fonts:
     dependency: "direct main"
     description:

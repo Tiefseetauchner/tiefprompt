@@ -1,0 +1,13 @@
+Willkommen zu TiefPrompt 2.0! Neu seit 1.0:
+
+- Komplettes Redesign und viel flüssigeres Scrollen
+- Sprachaktiviertes Scrollen (Pro)
+- Kapitelanzeige und Springen zwischen Kapiteln (Pro)
+- Eigene Schriftarten (Pro)
+- Text von rechts nach links und anpassbarer Zeilenabstand
+- Mehr Steuerungsknöpfe, feste Ausrichtung und vergangene Zeit
+- Systemfarben
+- Arabische Übersetzung
+- Zuverlässigeres Speichern
+
+Da dies ein Stable-Release ist, hat sich seit 1.4.1 nicht viel geändert. Das ist beabsichtigt und erwartet.

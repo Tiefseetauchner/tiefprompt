@@ -1,0 +1,13 @@
+Welcome to TiefPrompt 2.0! New since 1.0:
+
+- A full redesign and much smoother scrolling
+- Voice-activated scrolling (Pro)
+- Current chapter display and chapter jumping (Pro)
+- Custom fonts (Pro)
+- Right-to-left text and adjustable line height
+- More control buttons, orientation lock and elapsed time
+- System colors
+- Arabic translation
+- More reliable saving
+
+As this is a stable release, not much changed since 1.4.1. This is on purpose and expected.
